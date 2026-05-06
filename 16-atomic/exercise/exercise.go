@@ -6,15 +6,18 @@
 // Hint: hold an atomic.Int64 field. Inc → Add(1); Value → Load.
 package exercise
 
+import (
+	"sync/atomic"
+)
+
 type AtomicCounter struct {
-	// TODO: implement
+	a atomic.Int64
 }
 
 func (c *AtomicCounter) Inc() {
-	// TODO: implement
+	c.a.Add(1)
 }
 
 func (c *AtomicCounter) Value() int64 {
-	// TODO: implement
-	return 0
+	return c.a.Load()
 }
