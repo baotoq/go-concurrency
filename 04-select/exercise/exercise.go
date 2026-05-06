@@ -5,6 +5,11 @@
 package exercise
 
 func Race(a, b <-chan int) int {
-	// TODO: implement
-	return 0
+	select {
+	case i := <-a:
+		return i
+
+	case v := <-b:
+		return v
+	}
 }
