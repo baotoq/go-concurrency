@@ -9,9 +9,25 @@
 // forwarders exit.
 package exercise
 
+import "sync"
+
 func Merge[T any](ins ...<-chan T) <-chan T {
-	// TODO: implement
 	out := make(chan T)
-	close(out) // stub: returns a closed channel so tests fail with clear assertion
+
+	var wg sync.WaitGroup
+
+	for _, i := range ins {
+		wg.Go(func() {
+			for v := range i {
+				out <- v
+			}
+		})
+	}
+
+	go func() {
+		wg.Wait()
+		close(out)
+	}()
+
 	return out
 }
