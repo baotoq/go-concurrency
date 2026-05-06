@@ -7,9 +7,17 @@
 // Hint: launch a goroutine that ranges over in.
 package exercise
 
+import "strings"
+
 func Echo(in <-chan string) <-chan string {
-	// TODO: implement
 	out := make(chan string)
-	close(out) // stub: returns a closed channel so tests fail with clear assertion
+
+	go func() {
+		defer close(out)
+		for s := range in {
+			out <- strings.ToUpper(s)
+		}
+	}()
+
 	return out
 }
