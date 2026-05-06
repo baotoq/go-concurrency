@@ -6,15 +6,21 @@
 // Lock with `defer Unlock`.
 package exercise
 
+import "sync"
+
 type Counter struct {
-	// TODO: implement
+	mu sync.Mutex
+	i  int
 }
 
 func (c *Counter) Inc() {
-	// TODO: implement
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.i++
 }
 
 func (c *Counter) Value() int {
-	// TODO: implement
-	return 0
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.i
 }
