@@ -11,8 +11,12 @@ import (
 )
 
 func WaitOrCancel(ctx context.Context, d time.Duration) error {
-	// TODO: implement
-	_ = ctx
-	_ = d
-	return nil
+	t := time.NewTimer(d)
+	defer t.Stop()
+	select {
+	case <-t.C:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
