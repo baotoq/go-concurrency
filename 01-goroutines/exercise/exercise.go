@@ -6,8 +6,16 @@
 // Hint: use one goroutine per i and sync.WaitGroup to wait.
 package exercise
 
+import "sync"
+
 func Run(n int, work func(i int)) {
-	// TODO: implement
-	_ = n
-	_ = work
+	var wg sync.WaitGroup
+
+	for i := range n {
+		wg.Go(func() {
+			work(i)
+		})
+	}
+
+	wg.Wait()
 }
