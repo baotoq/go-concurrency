@@ -60,12 +60,18 @@ go test -race ./...
 | 17 | [worker-pool](./17-worker-pool) | long-lived worker pool with graceful shutdown |
 | 18 | [semaphore](./18-semaphore) | bounded resource via buffered channel |
 
-## Phase 4 — Advanced (planned)
+## Phase 4 — Advanced (scaffolded ✅)
 
-errgroup · singleflight · future · heartbeat · or-channel
+| # | Lesson | Pattern |
+|---|--------|---------|
+| 19 | [errgroup](./19-errgroup) | wait + first error + cancel siblings |
+| 20 | [singleflight](./20-singleflight) | dedupe concurrent identical calls |
+| 21 | [future](./21-future) | one-shot async result handle |
+| 22 | [heartbeat](./22-heartbeat) | periodic liveness signal |
+| 23 | [or-channel](./23-or-channel) | combine N done-channels into one |
 
 ## Phase 5 — Resilience (planned)
 
 timeout · rate-limiter · circuit-breaker · actor-monitor · confinement
 
-When you finish Phase 3, ask Claude to scaffold Phase 4.
+When you finish Phase 4, ask Claude to scaffold Phase 5.
