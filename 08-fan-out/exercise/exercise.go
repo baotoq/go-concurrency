@@ -8,9 +8,25 @@
 // waits on the WaitGroup, not from any individual worker.
 package exercise
 
+import "sync"
+
 func FanOut(in <-chan int, n int, work func(int) int) <-chan int {
-	// TODO: implement
 	out := make(chan int)
-	close(out) // stub: returns a closed channel so tests fail with clear assertion
+
+	var wg sync.WaitGroup
+
+	for range n {
+		wg.Go(func() {
+			for v := range in {
+				out <- work(v)
+			}
+		})
+	}
+
+	go func() {
+		wg.Wait()
+		close(out)
+	}()
+
 	return out
 }
