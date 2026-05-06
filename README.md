@@ -37,9 +37,16 @@ go test -race ./...
 | 04 | [select](./04-select) | multi-channel wait |
 | 05 | [context-cancellation](./05-context-cancellation) | context.Context, cancel propagation |
 
-## Phase 2 — Dataflow (planned)
+## Phase 2 — Dataflow (scaffolded ✅)
 
-generator · pipeline · fan-out · fan-in · tee · bridge
+| # | Lesson | Pattern |
+|---|--------|---------|
+| 06 | [generator](./06-generator) | slice → channel source |
+| 07 | [pipeline](./07-pipeline) | composable `<-chan In` → `<-chan Out` stages |
+| 08 | [fan-out](./08-fan-out) | N workers reading one channel |
+| 09 | [fan-in](./09-fan-in) | merge many channels into one |
+| 10 | [tee](./10-tee) | broadcast one channel to two consumers |
+| 11 | [bridge](./11-bridge) | flatten a channel-of-channels |
 
 ## Phase 3 — Coordination (planned)
 
@@ -53,4 +60,4 @@ errgroup · singleflight · future · heartbeat · or-channel
 
 timeout · rate-limiter · circuit-breaker · actor-monitor · confinement
 
-When you finish Phase 1, ask Claude to scaffold Phase 2.
+When you finish Phase 2, ask Claude to scaffold Phase 3.
