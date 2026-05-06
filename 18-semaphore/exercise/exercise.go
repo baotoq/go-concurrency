@@ -9,24 +9,26 @@
 package exercise
 
 type Semaphore struct {
-	// TODO: implement
+	sem chan struct{}
 }
 
 func NewSemaphore(n int) *Semaphore {
-	// TODO: implement
-	_ = n
-	return &Semaphore{}
+	return &Semaphore{sem: make(chan struct{}, n)}
 }
 
 func (s *Semaphore) Acquire() {
-	// TODO: implement
+	s.sem <- struct{}{}
 }
 
 func (s *Semaphore) Release() {
-	// TODO: implement
+	<-s.sem
 }
 
 func (s *Semaphore) TryAcquire() bool {
-	// TODO: implement
-	return false
+	select {
+	case s.sem <- struct{}{}:
+		return true
+	default:
+		return false
+	}
 }
