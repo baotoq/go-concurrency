@@ -9,21 +9,32 @@
 // waits.
 package exercise
 
+import "sync"
+
 type Pool struct {
-	// TODO: implement
+	jobs chan func()
+	wg   sync.WaitGroup
 }
 
 func NewPool(n int) *Pool {
-	// TODO: implement
-	_ = n
-	return &Pool{}
+	p := &Pool{jobs: make(chan func())}
+
+	for range n {
+		p.wg.Go(func() {
+			for j := range p.jobs {
+				j()
+			}
+		})
+	}
+
+	return p
 }
 
 func (p *Pool) Submit(job func()) {
-	// TODO: implement
-	_ = job
+	p.jobs <- job
 }
 
 func (p *Pool) Stop() {
-	// TODO: implement
+	close(p.jobs)
+	p.wg.Wait()
 }
