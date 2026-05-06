@@ -48,9 +48,17 @@ go test -race ./...
 | 10 | [tee](./10-tee) | broadcast one channel to two consumers |
 | 11 | [bridge](./11-bridge) | flatten a channel-of-channels |
 
-## Phase 3 — Coordination (planned)
+## Phase 3 — Coordination (scaffolded ✅)
 
-waitgroup · mutex · rwmutex · once · atomic · worker-pool · semaphore
+| # | Lesson | Pattern |
+|---|--------|---------|
+| 12 | [waitgroup](./12-waitgroup) | `sync.WaitGroup` — wait for N goroutines |
+| 13 | [mutex](./13-mutex) | `sync.Mutex` — exclusive lock |
+| 14 | [rwmutex](./14-rwmutex) | `sync.RWMutex` — many readers, one writer |
+| 15 | [once](./15-once) | `sync.Once` — run-exactly-once |
+| 16 | [atomic](./16-atomic) | `sync/atomic` — lock-free primitives |
+| 17 | [worker-pool](./17-worker-pool) | long-lived worker pool with graceful shutdown |
+| 18 | [semaphore](./18-semaphore) | bounded resource via buffered channel |
 
 ## Phase 4 — Advanced (planned)
 
@@ -60,4 +68,4 @@ errgroup · singleflight · future · heartbeat · or-channel
 
 timeout · rate-limiter · circuit-breaker · actor-monitor · confinement
 
-When you finish Phase 2, ask Claude to scaffold Phase 3.
+When you finish Phase 3, ask Claude to scaffold Phase 4.
