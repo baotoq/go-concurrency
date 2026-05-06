@@ -8,9 +8,19 @@
 // by exactly one goroutine.
 package exercise
 
+import "sync"
+
 func ParallelMap[T, U any](items []T, fn func(T) U) []U {
-	// TODO: implement
-	_ = items
-	_ = fn
-	return nil
+	var wg sync.WaitGroup
+	results := make([]U, len(items))
+
+	for i, v := range items {
+		wg.Go(func() {
+			results[i] = fn(v)
+		})
+	}
+
+	wg.Wait()
+
+	return results
 }
