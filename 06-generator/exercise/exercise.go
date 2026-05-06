@@ -7,8 +7,14 @@
 package exercise
 
 func From[T any](items ...T) <-chan T {
-	// TODO: implement
 	out := make(chan T)
-	close(out) // stub: returns a closed channel so tests fail with clear assertion
+
+	go func() {
+		defer close(out)
+		for _, v := range items {
+			out <- v
+		}
+	}()
+
 	return out
 }
