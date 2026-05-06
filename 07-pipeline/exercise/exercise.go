@@ -7,8 +7,15 @@
 package exercise
 
 func Square(in <-chan int) <-chan int {
-	// TODO: implement
 	out := make(chan int)
-	close(out) // stub: returns a closed channel so tests fail with clear assertion
+
+	go func() {
+		defer close(out)
+
+		for i := range in {
+			out <- i * i
+		}
+	}()
+
 	return out
 }
