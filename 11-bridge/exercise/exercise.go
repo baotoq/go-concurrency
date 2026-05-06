@@ -10,8 +10,16 @@
 package exercise
 
 func Bridge[T any](chans <-chan <-chan T) <-chan T {
-	// TODO: implement
 	out := make(chan T)
-	close(out) // stub: returns a closed channel so tests fail with clear assertion
+
+	go func() {
+		defer close(out)
+		for ch := range chans {
+			for c := range ch {
+				out <- c
+			}
+		}
+	}()
+
 	return out
 }
