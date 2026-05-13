@@ -8,23 +8,39 @@
 // Hint: combine sync.WaitGroup, sync.Once, and context.WithCancel.
 package exercise
 
-import "context"
+import (
+	"context"
+	"sync"
+)
 
 type Group struct {
-	// TODO: implement
+	one    sync.Once
+	wg     sync.WaitGroup
+	err    error
+	cancel context.CancelFunc
 }
 
 func WithContext(ctx context.Context) (*Group, context.Context) {
-	// TODO: implement
-	return &Group{}, ctx
+	ctx, c := context.WithCancel(ctx)
+	return &Group{cancel: c}, ctx
 }
 
 func (g *Group) Go(fn func() error) {
-	// TODO: implement
-	_ = fn
+	g.wg.Go(func() {
+		err := fn()
+		if err != nil {
+			g.one.Do(func() {
+				g.err = err
+				if g.cancel != nil {
+					g.cancel()
+				}
+			})
+		}
+	})
 }
 
 func (g *Group) Wait() error {
-	// TODO: implement
-	return nil
+	defer g.cancel()
+	g.wg.Wait()
+	return g.err
 }
