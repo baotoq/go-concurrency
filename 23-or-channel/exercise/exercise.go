@@ -10,8 +10,32 @@
 package exercise
 
 func Or(channels ...<-chan struct{}) <-chan struct{} {
-	// TODO: implement
 	out := make(chan struct{})
-	close(out)
+
+	l := len(channels)
+	switch l {
+	case 0:
+		return nil
+	case 1:
+		return channels[0]
+	}
+
+	go func() {
+		defer close(out)
+		switch l {
+		case 2:
+			select {
+			case <-channels[0]:
+			case <-channels[1]:
+			}
+		default:
+			select {
+			case <-channels[0]:
+			case <-channels[1]:
+			case <-channels[2]:
+			case <-Or(append(channels[3:], out)...):
+			}
+		}
+	}()
 	return out
 }
