@@ -70,8 +70,12 @@ go test -race ./...
 | 22 | [heartbeat](./22-heartbeat) | periodic liveness signal |
 | 23 | [or-channel](./23-or-channel) | combine N done-channels into one |
 
-## Phase 5 — Resilience (planned)
+## Phase 5 — Resilience (scaffolded ✅)
 
-timeout · rate-limiter · circuit-breaker · actor-monitor · confinement
-
-When you finish Phase 4, ask Claude to scaffold Phase 5.
+| # | Lesson | Pattern |
+|---|--------|---------|
+| 24 | [timeout](./24-timeout) | bound a call's wall-clock duration |
+| 25 | [rate-limiter](./25-rate-limiter) | token bucket via channel + ticker |
+| 26 | [circuit-breaker](./26-circuit-breaker) | closed / open / half-open with cooldown |
+| 27 | [actor-monitor](./27-actor-monitor) | supervise + restart on early exit |
+| 28 | [confinement](./28-confinement) | single-owner state via channel-driven event loop |
