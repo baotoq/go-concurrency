@@ -16,10 +16,24 @@ import (
 )
 
 func Heartbeat(ctx context.Context, period time.Duration) <-chan struct{} {
-	// TODO: implement
-	_ = ctx
-	_ = period
 	out := make(chan struct{})
-	close(out)
+	go func() {
+		defer close(out)
+
+		t := time.NewTicker(period)
+		defer t.Stop()
+
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-t.C:
+				select {
+				case out <- struct{}{}:
+				default:
+				}
+			}
+		}
+	}()
 	return out
 }
