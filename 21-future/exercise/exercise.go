@@ -10,17 +10,23 @@
 package exercise
 
 type Future[T any] struct {
-	// TODO: implement
+	done chan struct{}
+	val  T
 }
 
 func GoFuture[T any](fn func() T) *Future[T] {
-	// TODO: implement
-	_ = fn
-	return &Future[T]{}
+	f := &Future[T]{done: make(chan struct{})}
+
+	go func() {
+		defer close(f.done)
+
+		f.val = fn()
+	}()
+
+	return f
 }
 
 func (f *Future[T]) Wait() T {
-	// TODO: implement
-	var zero T
-	return zero
+	<-f.done
+	return f.val
 }
